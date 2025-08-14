@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:urban_harmony/screens/appdrawer.dart';
 import 'package:urban_harmony/screens/details_screen.dart';
+import 'package:urban_harmony/screens/login_screen.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -14,7 +15,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: _scaffoldKey, // Add this key
+      key: _scaffoldKey,
       drawer: AppDrawer(),
       body: getBody(),
     );
@@ -30,7 +31,7 @@ class _HomePageState extends State<HomePage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                GestureDetector(
+                InkWell(
                   onTap: () {
                     _scaffoldKey.currentState?.openDrawer();
                   },
@@ -38,10 +39,28 @@ class _HomePageState extends State<HomePage> {
                 ),
                 Row(
                   children: <Widget>[
-                    SvgPicture.asset("assets/images/search_icon.svg"),
-                    SizedBox(
-                      width: 20,
+                    InkWell(
+                      onTap: () {
+                        // Add search functionality here if needed
+                      },
+                      child: SvgPicture.asset("assets/images/search_icon.svg"),
                     ),
+                    SizedBox(width: 20),
+                    InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => LoginScreen()),
+                        );
+                      },
+                      child: Icon(
+                        Icons.login,
+                        size: 24,
+                        color: Colors.black,
+                      ),
+                    ),
+                    SizedBox(width: 20),
                     Container(
                       height: 50,
                       width: 50,

@@ -119,17 +119,20 @@ class _LoginScreenState extends State<LoginScreen> {
         final responseData = jsonDecode(response.body);
 
         if (response.statusCode == 200) {
-          // Successful login
-          Navigator.pushReplacementNamed(context, '/home');
+          // Redirect based on role
+          if (responseData['user']['role'] == 'designer') {
+            Navigator.pushReplacementNamed(context, '/consultationtracking');
+          } else {
+            Navigator.pushReplacementNamed(context, '/home');
+          }
         } else {
-          // Handle error from API
           setState(() {
             _errorMessage = responseData['message'] ?? 'Login failed';
           });
         }
       } catch (e) {
         setState(() {
-          _errorMessage = 'Connection error. Please try again.';
+          _errorMessage = 'Connection error. Please try again later.';
         });
       } finally {
         setState(() {
